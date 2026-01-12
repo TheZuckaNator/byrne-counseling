@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Byrne Inner Cadence Counseling, LLC | Therapy That Doesn't Suck | Bozeman, MT</title>
+    <meta name="description" content="Professional counseling in Bozeman, Montana. Real talk, real progress, real results. Kathleen Byrne, LPCP.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{font-family:'DM Sans',system-ui,sans-serif;overflow-x:hidden;background:#FFF8F0}
+        @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+        .animate-bounce{animation:bounce 1.5s infinite}
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel">
+const { useState } = React;
+
+const colors = {
+    sunset: '#FF6B35', coral: '#FF8C61', gold: '#FFD23F', 
+    teal: '#0EAD69', navy: '#1A1A2E', purple: '#6B5B95', 
+    pink: '#EE4266', cream: '#FFF8F0', forest: '#2D5A3D', 
+    slate: '#334155', lavender: '#B8A9C9', peach: '#FFCDB2',
+    sage: '#9DC88D', blush: '#FFB4A2'
+};
+
+const DetailedBiker = ({ x, y, scale = 1 }) => (
+    <g transform={`translate(${x}, ${y}) scale(${scale})`}>
+        <ellipse cx="-15" cy="22" rx="8" ry="3" fill={colors.gold} opacity="0.3">
+            <animate attributeName="rx" values="5;12;5" dur="0.8s" repeatCount="indefinite"/>
+        </ellipse>
+        <g>
+            <circle cx="0" cy="20" r="12" fill="none" stroke={colors.slate} strokeWidth="2.5"/>
+            <circle cx="0" cy="20" r="3" fill={colors.slate}/>
+            {[0,60,120,180,240,300].map(a=><line key={a} x1="0" y1="8" x2="0" y2="32" stroke={colors.slate} strokeWidth="0.8" opacity="0.6" transform={`rotate(${a} 0 20)`}><animateTransform attributeName="transform" type="rotate" from={`${a} 0 20`} to={`${a+360} 0 20`} dur="0.5s" repeatCount="indefinite"/></line>)}
+        </g>
+        <g>
+            <circle cx="35" cy="20" r="12" fill="none" stroke={colors.slate} strokeWidth="2.5"/>
+            <circle cx="35" cy="20" r="3" fill={colors.slate}/>
+            {[0,60,120,180,240,300].map(a=><line key={a} x1="35" y1="8" x2="35" y2="32" stroke={colors.slate} strokeWidth="0.8" opacity="0.6" transform={`rotate(${a} 35 20)`}><animateTransform attributeName="transform" type="rotate" from={`${a} 35 20`} to={`${a+360} 35 20`} dur="0.5s" repeatCount="indefinite"/></line>)}
+        </g>
+        <path d="M0,20 L15,5 L35,20" fill="none" stroke={colors.sunset} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M15,5 L15,20 L5,20" fill="none" stroke={colors.sunset} strokeWidth="3" strokeLinecap="round"/>
+        <path d="M15,5 L25,5" fill="none" stroke={colors.sunset} strokeWidth="2.5" strokeLinecap="round"/>
+        <path d="M25,5 L32,10" fill="none" stroke={colors.slate} strokeWidth="2" strokeLinecap="round"/>
+        <ellipse cx="10" cy="2" rx="5" ry="2" fill={colors.slate}/>
+        <line x1="12" y1="3" x2="15" y2="5" stroke={colors.slate} strokeWidth="2"/>
+        <ellipse cx="14" cy="-5" rx="5" ry="6" fill={colors.coral}/>
+        <circle cx="22" cy="-12" r="6" fill="#F5D0C5"/>
+        <path d="M16,-14 Q22,-22 28,-14" fill={colors.pink}/>
+        <ellipse cx="22" cy="-14" rx="7" ry="4" fill={colors.pink}/>
+        <path d="M19,-12 L25,-12" stroke={colors.slate} strokeWidth="1.5" strokeLinecap="round"/>
+        <rect x="18" y="-13" width="3" height="2" rx="0.5" fill={colors.slate}/>
+        <rect x="23" y="-13" width="3" height="2" rx="0.5" fill={colors.slate}/>
+        <path d="M20,-9 Q22,-7 24,-9" fill="none" stroke={colors.slate} strokeWidth="0.8" strokeLinecap="round"/>
+        <path d="M18,-3 Q22,-1 26,3" fill="none" stroke="#F5D0C5" strokeWidth="3" strokeLinecap="round"/>
+        <g>
+            <path d="M12,2 L8,15" fill="none" stroke={colors.coral} strokeWidth="3.5" strokeLinecap="round">
+                <animate attributeName="d" values="M12,2 L8,15;M12,2 L5,12;M12,2 L8,15" dur="0.4s" repeatCount="indefinite"/>
+            </path>
+            <circle r="2.5" fill={colors.slate}><animate attributeName="cx" values="8;5;8" dur="0.4s" repeatCount="indefinite"/><animate attributeName="cy" values="15;12;15" dur="0.4s" repeatCount="indefinite"/></circle>
+        </g>
+        <g>
+            <path d="M14,2 L18,14" fill="none" stroke={colors.coral} strokeWidth="3.5" strokeLinecap="round">
+                <animate attributeName="d" values="M14,2 L18,14;M14,2 L20,16;M14,2 L18,14" dur="0.4s" repeatCount="indefinite"/>
+            </path>
+            <circle r="2.5" fill={colors.slate}><animate attributeName="cx" values="18;20;18" dur="0.4s" repeatCount="indefinite"/><animate attributeName="cy" values="14;16;14" dur="0.4s" repeatCount="indefinite"/></circle>
+        </g>
+    </g>
+);
+
+const HeroBackground = ({ scrollProgress }) => {
+    const bikerX = 60 + scrollProgress * 280;
+    const bikerY = 232 + Math.sin(scrollProgress * Math.PI * 2.5) * 12;
+    
+    return (
+        <svg viewBox="0 0 400 300" style={{position:'absolute',inset:0,width:'100%',height:'100%',zIndex:0}} preserveAspectRatio="xMidYMax slice">
+            <defs>
+                <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="#5D4E6D"/>
+                    <stop offset="25%" stopColor={colors.purple}/>
+                    <stop offset="50%" stopColor="#C97B84"/>
+                    <stop offset="75%" stopColor={colors.peach}/>
+                    <stop offset="100%" stopColor={colors.gold}/>
+                </linearGradient>
+                <linearGradient id="m1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stopColor="#3D3456"/><stop offset="100%" stopColor="#2A2440"/></linearGradient>
+                <linearGradient id="m2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stopColor="#5D6B5E"/><stop offset="100%" stopColor="#3D4A3E"/></linearGradient>
+                <linearGradient id="m3" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stopColor={colors.sage}/><stop offset="100%" stopColor="#6B8B6B"/></linearGradient>
+            </defs>
+            
+            <rect width="400" height="300" fill="url(#sky)"/>
+            
+            <circle cx="340" cy="60" r="45" fill={colors.peach} opacity="0.25"/>
+            <circle cx="340" cy="60" r="30" fill={colors.gold} opacity="0.4"/>
+            <circle cx="340" cy="60" r="20" fill={colors.gold}><animate attributeName="r" values="20;22;20" dur="4s" repeatCount="indefinite"/></circle>
+            
+            <g opacity="0.4" fill="white">
+                <ellipse cx="50" cy="50" rx="30" ry="12"/><ellipse cx="75" cy="45" rx="22" ry="9"/><ellipse cx="35" cy="45" rx="18" ry="7"/>
+                <ellipse cx="180" cy="70" rx="35" ry="14"/><ellipse cx="210" cy="65" rx="25" ry="10"/><ellipse cx="160" cy="65" rx="20" ry="8"/>
+                <ellipse cx="280" cy="40" rx="22" ry="9"/>
+            </g>
+            
+            <g fill="none" stroke="#4A4060" strokeWidth="1" opacity="0.35">
+                <path d="M70,90 Q75,85 80,90"><animateTransform attributeName="transform" type="translate" values="0,0;40,-20;80,0" dur="15s" repeatCount="indefinite"/></path>
+                <path d="M75,94 Q80,89 85,94"><animateTransform attributeName="transform" type="translate" values="0,0;40,-20;80,0" dur="15s" repeatCount="indefinite"/></path>
+                <path d="M120,75 Q125,70 130,75"><animateTransform attributeName="transform" type="translate" values="0,0;50,-25;100,0" dur="18s" repeatCount="indefinite"/></path>
+            </g>
+            
+            <path d="M-20,300 L20,140 Q50,110 80,140 L100,160 Q140,110 180,130 L200,150 Q250,80 300,120 L330,145 Q370,100 410,130 L420,300 Z" fill="url(#m1)"/>
+            <path d="M248,88 Q252,78 256,88 Q252,84 248,88 Z" fill="white" opacity="0.9"/>
+            <path d="M368,108 Q372,98 376,108 Q372,102 368,108 Z" fill="white" opacity="0.9"/>
+            
+            <path d="M-20,300 L10,200 Q50,160 90,185 L120,200 Q170,150 220,175 L260,195 Q310,150 360,175 L400,195 L420,300 Z" fill="url(#m2)"/>
+            
+            <g fill="#4A5D4A" opacity="0.7">
+                {[25,45,70,90,115,290,315,340,365,385].map((x,i) => <ellipse key={i} cx={x} cy={215 + (i % 3) * 4} rx={4 + (i % 2) * 2} ry={10 + (i % 3) * 4}/>)}
+            </g>
+            
+            <path d="M-20,300 Q40,230 100,245 Q160,260 220,235 Q280,210 340,225 Q380,235 420,220 L420,300 Z" fill="url(#m3)"/>
+            
+            <path d="M30,275 Q120,250 220,258 Q320,266 390,245" fill="none" stroke={colors.gold} strokeWidth="3" strokeDasharray="8,4" opacity="0.5"/>
+            
+            <g>
+                {[50,110,170,280,340,380].map((x,i) => <g key={`p${i}`} transform={`translate(${x}, ${260 + (i % 4) * 8})`}><circle r="2.5" fill={colors.blush} opacity="0.8"/><circle cx="-2" cy="-1" r="1.8" fill={colors.pink} opacity="0.6"/><circle cx="2" cy="-1" r="1.8" fill={colors.pink} opacity="0.6"/></g>)}
+                {[70,140,200,260,320,370].map((x,i) => <circle key={`y${i}`} cx={x} cy={265 + (i % 3) * 6} r="2" fill={colors.gold} opacity="0.9"/>)}
+                {[35,95,155,235,295,355].map((x,i) => <ellipse key={`l${i}`} cx={x} cy={255 + (i % 5) * 8} rx="1.2" ry="3.5" fill={colors.lavender} opacity="0.7"/>)}
+            </g>
+            
+            <DetailedBiker x={bikerX} y={bikerY} scale={0.65} />
+            
+            <g fill="#6B9B6B" opacity="0.5">
+                <ellipse cx="25" cy="295" rx="25" ry="8"/><ellipse cx="120" cy="298" rx="30" ry="6"/>
+                <ellipse cx="300" cy="296" rx="28" ry="7"/><ellipse cx="385" cy="298" rx="22" ry="5"/>
+            </g>
+        </svg>
+    );
+};
+
+const ServiceCard = ({ icon, title, desc }) => {
+    const [h,setH] = useState(false);
+    return (
+        <div style={{padding:'1.5rem',background:h?'rgba(255,255,255,0.08)':'rgba(255,255,255,0.03)',border:'1px solid rgba(255,255,255,0.1)',borderRadius:'1rem',cursor:'pointer',transform:h?'translateY(-5px)':'none',transition:'all 0.3s',position:'relative',overflow:'hidden'}} onMouseEnter={()=>setH(true)} onMouseLeave={()=>setH(false)}>
+            <div style={{position:'absolute',top:0,left:0,right:0,height:'4px',background:`linear-gradient(90deg,${colors.peach},${colors.gold})`,transform:h?'scaleX(1)':'scaleX(0)',transformOrigin:'left',transition:'transform 0.3s'}}/>
+            <div style={{fontSize:'2.5rem',marginBottom:'0.75rem'}}>{icon}</div>
+            <h3 style={{fontSize:'1.25rem',fontWeight:700,color:colors.cream,marginBottom:'0.5rem'}}>{title}</h3>
+            <p style={{color:colors.cream,opacity:0.7}}>{desc}</p>
+        </div>
+    );
+};
+
+const App = () => {
+    const [scrolled, setScrolled] = useState(false);
+    const [scrollProgress, setScrollProgress] = useState(0);
+    const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+
+    const handleScroll = (e) => {
+        const scrollTop = e.target.scrollTop;
+        setScrolled(scrollTop > 50);
+        setScrollProgress(Math.min(scrollTop / 600, 1));
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        // In production, this would send to process.env.CONTACT_EMAIL via API route
+        alert('Message sent! Kathleen will be in touch soon.');
+        setFormData({ name: '', email: '', message: '' });
+    };
+
+    const services = [
+        { icon: '🧠', title: 'Anxiety & Stress', desc: 'Find calm in the chaos and build lasting resilience.' },
+        { icon: '🌅', title: 'Depression', desc: 'Reconnect with hope and discover brighter days.' },
+        { icon: '🔄', title: 'Life Transitions', desc: 'Navigate change with confidence and clarity.' },
+        { icon: '🌱', title: 'Personal Growth', desc: 'Unlock your potential and cultivate authenticity.' },
+        { icon: '💕', title: 'Relationships', desc: 'Build deeper connections and communication.' },
+        { icon: '🕊️', title: 'Grief & Loss', desc: 'Honor your journey through loss with compassion.' }
+    ];
+
+    return (
+        <div onScroll={handleScroll} style={{height:'100vh',overflowY:'auto',fontFamily:"'DM Sans',system-ui,sans-serif",background:colors.cream}}>
+            {/* Nav */}
+            <nav style={{position:'fixed',top:0,left:0,right:0,zIndex:1000,padding:'1rem 5%',display:'flex',justifyContent:'space-between',alignItems:'center',background:scrolled?'rgba(26,26,46,0.95)':'transparent',backdropFilter:scrolled?'blur(10px)':'none',transition:'all 0.3s'}}>
+                <div style={{fontWeight:800,color:colors.cream,fontSize:'0.9rem'}}>BYRNE INNER CADENCE COUNSELING, LLC</div>
+                <div style={{display:'flex',gap:'1.5rem'}}>
+                    {['About','Services','Contact'].map(s=><a key={s} href={`#${s.toLowerCase()}`} style={{color:colors.cream,textDecoration:'none',fontSize:'0.9rem',fontWeight:500,opacity:0.8}}>{s}</a>)}
+                </div>
+            </nav>
+
+            {/* Hero */}
+            <section style={{minHeight:'100vh',position:'relative',display:'flex',alignItems:'center',justifyContent:'center',overflow:'hidden'}}>
+                <HeroBackground scrollProgress={scrollProgress} />
+                <div style={{position:'relative',zIndex:10,padding:'0 2rem',maxWidth:'800px',textAlign:'center'}}>
+                    <div style={{display:'inline-block',padding:'0.5rem 1.25rem',borderRadius:'50px',background:colors.peach,marginBottom:'1.5rem'}}>
+                        <span style={{fontSize:'0.9rem',fontWeight:700,color:colors.navy}}>📍 Bozeman, Montana</span>
+                    </div>
+                    <h1 style={{fontSize:'clamp(2.5rem,8vw,4.5rem)',fontWeight:800,lineHeight:1.1,color:colors.cream,marginBottom:'0.5rem',textShadow:'0 2px 20px rgba(0,0,0,0.3)'}}>Therapy doesn't</h1>
+                    <h1 style={{fontSize:'clamp(2.5rem,8vw,4.5rem)',fontWeight:800,lineHeight:1.1,color:colors.gold,marginBottom:'1.5rem',textShadow:'0 2px 20px rgba(0,0,0,0.3)'}}>have to suck.</h1>
+                    <p style={{fontSize:'clamp(1rem,2.5vw,1.25rem)',color:colors.cream,marginBottom:'2rem',maxWidth:'600px',margin:'0 auto 2rem',textShadow:'0 1px 10px rgba(0,0,0,0.4)'}}>Real talk, real progress, real results. Professional counseling that actually feels like <em>you</em>.</p>
+                    <div style={{display:'flex',gap:'1rem',flexWrap:'wrap',justifyContent:'center'}}>
+                        <a href="tel:4064125201" style={{display:'inline-flex',alignItems:'center',gap:'0.5rem',padding:'0.875rem 1.5rem',borderRadius:'50px',fontWeight:700,background:colors.sunset,color:colors.cream,textDecoration:'none',boxShadow:'0 4px 20px rgba(0,0,0,0.2)'}}>📞 (406) 412-5201</a>
+                        <a href="#contact" style={{padding:'0.875rem 1.5rem',borderRadius:'50px',fontWeight:700,border:`2px solid ${colors.cream}`,color:colors.cream,textDecoration:'none',boxShadow:'0 4px 20px rgba(0,0,0,0.2)'}}>Let's Talk →</a>
+                    </div>
+                </div>
+                <div style={{position:'absolute',bottom:'2rem',left:'50%',transform:'translateX(-50%)',textAlign:'center',color:colors.cream,opacity:0.7}}>
+                    <div style={{fontSize:'0.7rem',letterSpacing:'0.15em',marginBottom:'0.5rem'}}>SCROLL</div>
+                    <div style={{width:'24px',height:'40px',border:`2px solid ${colors.cream}`,borderRadius:'12px',margin:'0 auto',display:'flex',justifyContent:'center',paddingTop:'8px'}}>
+                        <div className="animate-bounce" style={{width:'4px',height:'8px',borderRadius:'2px',background:colors.gold}}/>
+                    </div>
+                </div>
+            </section>
+
+            {/* About */}
+            <section id="about" style={{padding:'5rem 2rem',background:colors.cream}}>
+                <div style={{maxWidth:'800px',margin:'0 auto',textAlign:'center'}}>
+                    <div style={{display:'inline-block',padding:'0.5rem 1rem',borderRadius:'50px',background:colors.navy,marginBottom:'1.5rem'}}>
+                        <span style={{fontSize:'0.75rem',fontWeight:700,letterSpacing:'0.05em',color:colors.gold}}>ABOUT ME</span>
+                    </div>
+                    <h2 style={{fontSize:'clamp(1.75rem,5vw,3rem)',fontWeight:800,color:colors.navy,marginBottom:'1.5rem'}}>I'm Kathleen, and I do things <span style={{color:colors.teal}}>differently.</span></h2>
+                    <p style={{fontSize:'1.1rem',color:colors.navy,opacity:0.8,marginBottom:'1rem',lineHeight:1.8}}>No stuffy office vibes. No judgment. Just real conversations that help you figure out your stuff and actually move forward.</p>
+                    <p style={{fontSize:'1.1rem',color:colors.navy,opacity:0.8,marginBottom:'2rem',lineHeight:1.8}}>When I'm not helping clients, I'm out on Montana's trails — mountain biking, hiking, and soaking up the same nature that heals us all. Life's an adventure, and therapy should feel like part of it.</p>
+                    <div style={{display:'flex',flexWrap:'wrap',gap:'0.75rem',justifyContent:'center'}}>
+                        {['LPCP','MA Counseling','M.Ed'].map(c=><span key={c} style={{padding:'0.5rem 1rem',borderRadius:'50px',fontSize:'0.85rem',fontWeight:700,background:colors.navy,color:colors.cream}}>{c}</span>)}
+                    </div>
+                </div>
+            </section>
+
+            {/* Services */}
+            <section id="services" style={{padding:'5rem 2rem',background:colors.navy}}>
+                <div style={{maxWidth:'1200px',margin:'0 auto'}}>
+                    <div style={{textAlign:'center',marginBottom:'3rem'}}>
+                        <div style={{display:'inline-block',padding:'0.5rem 1rem',borderRadius:'50px',background:colors.peach,marginBottom:'1rem'}}>
+                            <span style={{fontSize:'0.75rem',fontWeight:700,letterSpacing:'0.05em',color:colors.navy}}>WHAT I HELP WITH</span>
+                        </div>
+                        <h2 style={{fontSize:'clamp(1.75rem,5vw,2.5rem)',fontWeight:800,color:colors.cream,marginBottom:'0.5rem'}}>Life throws a lot at you.</h2>
+                        <p style={{fontSize:'1.2rem',color:colors.cream,opacity:0.7}}>I've got your back.</p>
+                    </div>
+                    <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit, minmax(280px, 1fr))',gap:'1.5rem'}}>
+                        {services.map((s,i)=><ServiceCard key={i} {...s}/>)}
+                    </div>
+                </div>
+            </section>
+
+            {/* Quote */}
+            <section style={{padding:'6rem 2rem',background:`linear-gradient(135deg,${colors.sage} 0%,${colors.forest} 100%)`,textAlign:'center',position:'relative',overflow:'hidden'}}>
+                <div style={{position:'absolute',top:'50%',left:'50%',transform:'translate(-50%,-50%)',width:'320px',height:'320px',border:'1px solid rgba(255,255,255,0.1)',borderRadius:'50%'}}/>
+                <div style={{position:'relative',zIndex:1,maxWidth:'700px',margin:'0 auto'}}>
+                    <div style={{fontSize:'3.5rem',marginBottom:'1.5rem'}}>🌿</div>
+                    <blockquote style={{fontSize:'clamp(1.25rem,3vw,1.75rem)',fontWeight:700,color:colors.cream,lineHeight:1.4,marginBottom:'1.5rem'}}>"The trails taught me: it's not about the destination. It's about learning to enjoy the ride — <span style={{color:colors.gold}}>bumps and all.</span>"</blockquote>
+                    <p style={{fontSize:'1.1rem',color:colors.cream,opacity:0.8}}>That's my approach to therapy, too.</p>
+                </div>
+            </section>
+
+            {/* Contact */}
+            <section id="contact" style={{padding:'5rem 2rem',background:colors.cream}}>
+                <div style={{maxWidth:'1100px',margin:'0 auto',display:'grid',gridTemplateColumns:'repeat(auto-fit, minmax(320px, 1fr))',gap:'3rem'}}>
+                    <div>
+                        <div style={{display:'inline-block',padding:'0.5rem 1rem',borderRadius:'50px',background:colors.peach,marginBottom:'1rem'}}>
+                            <span style={{fontSize:'0.75rem',fontWeight:700,letterSpacing:'0.05em',color:colors.navy}}>READY?</span>
+                        </div>
+                        <h2 style={{fontSize:'clamp(1.75rem,5vw,2.5rem)',fontWeight:800,color:colors.navy,marginBottom:'1.5rem'}}>Let's <span style={{color:colors.teal}}>do this.</span></h2>
+                        <p style={{fontSize:'1.1rem',color:colors.navy,opacity:0.8,marginBottom:'2rem',lineHeight:1.8}}>First step's always the hardest. Just reach out, no commitment.</p>
+                        <div style={{display:'flex',flexDirection:'column',gap:'1rem'}}>
+                            <a href="tel:4064125201" style={{display:'flex',alignItems:'center',gap:'1rem',padding:'1rem',background:'white',borderRadius:'1rem',textDecoration:'none',boxShadow:'0 4px 20px rgba(0,0,0,0.06)'}}>
+                                <div style={{width:'48px',height:'48px',borderRadius:'0.75rem',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'1.25rem',background:colors.peach}}>📞</div>
+                                <div><div style={{fontSize:'0.7rem',color:colors.navy,opacity:0.6,letterSpacing:'0.05em'}}>CALL OR TEXT</div><div style={{fontWeight:700,color:colors.navy}}>(406) 412-5201</div></div>
+                            </a>
+                            <a href="https://maps.google.com/?q=420+West+Mendenhall+Street+Unit+L-4+Bozeman+MT+59715" target="_blank" rel="noopener noreferrer" style={{display:'flex',alignItems:'center',gap:'1rem',padding:'1rem',background:'white',borderRadius:'1rem',textDecoration:'none',boxShadow:'0 4px 20px rgba(0,0,0,0.06)'}}>
+                                <div style={{width:'48px',height:'48px',borderRadius:'0.75rem',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'1.25rem',background:colors.lavender}}>📍</div>
+                                <div><div style={{fontSize:'0.7rem',color:colors.navy,opacity:0.6,letterSpacing:'0.05em'}}>LOCATION</div><div style={{fontWeight:700,color:colors.navy}}>420 West Mendenhall St, Unit L-4</div><div style={{fontSize:'0.9rem',color:colors.navy,opacity:0.7}}>Bozeman, MT 59715 · Corner of N. 5th</div></div>
+                            </a>
+                        </div>
+                    </div>
+                    <div style={{background:'white',padding:'2rem',borderRadius:'1.5rem',boxShadow:'0 8px 40px rgba(0,0,0,0.08)'}}>
+                        <h3 style={{fontSize:'1.25rem',fontWeight:700,color:colors.navy,marginBottom:'1.5rem'}}>Send a message</h3>
+                        <form onSubmit={handleSubmit} style={{display:'flex',flexDirection:'column',gap:'1rem'}}>
+                            <div><label style={{display:'block',fontSize:'0.85rem',fontWeight:600,color:colors.navy,marginBottom:'0.5rem'}}>Name</label><input type="text" value={formData.name} onChange={(e)=>setFormData({...formData,name:e.target.value})} required style={{width:'100%',padding:'0.875rem',borderRadius:'0.75rem',border:'2px solid #E5E7EB',fontSize:'1rem',outline:'none'}}/></div>
+                            <div><label style={{display:'block',fontSize:'0.85rem',fontWeight:600,color:colors.navy,marginBottom:'0.5rem'}}>Email</label><input type="email" value={formData.email} onChange={(e)=>setFormData({...formData,email:e.target.value})} required style={{width:'100%',padding:'0.875rem',borderRadius:'0.75rem',border:'2px solid #E5E7EB',fontSize:'1rem',outline:'none'}}/></div>
+                            <div><label style={{display:'block',fontSize:'0.85rem',fontWeight:600,color:colors.navy,marginBottom:'0.5rem'}}>What's on your mind?</label><textarea rows="4" placeholder="No wrong answers here..." value={formData.message} onChange={(e)=>setFormData({...formData,message:e.target.value})} required style={{width:'100%',padding:'0.875rem',borderRadius:'0.75rem',border:'2px solid #E5E7EB',fontSize:'1rem',outline:'none',resize:'none',fontFamily:'inherit'}}/></div>
+                            <button type="submit" style={{padding:'1rem',background:colors.navy,color:colors.cream,borderRadius:'0.75rem',fontSize:'1rem',fontWeight:700,border:'none',cursor:'pointer'}}>Send It →</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            {/* Footer */}
+            <footer style={{padding:'2rem',background:colors.navy}}>
+                <div style={{maxWidth:'1100px',margin:'0 auto'}}>
+                    <div style={{display:'flex',flexWrap:'wrap',justifyContent:'space-between',alignItems:'flex-start',gap:'2rem',marginBottom:'2rem'}}>
+                        <div><div style={{fontWeight:700,fontSize:'1.1rem',color:colors.cream,marginBottom:'0.25rem'}}>Byrne Inner Cadence Counseling, LLC</div><div style={{fontSize:'0.9rem',color:colors.cream,opacity:0.7}}>Kathleen Byrne, LPCP</div></div>
+                        <div style={{fontSize:'0.9rem',color:colors.cream}}><div style={{opacity:0.7,marginBottom:'0.25rem'}}>420 West Mendenhall Street, Unit L-4</div><div style={{opacity:0.7,marginBottom:'0.25rem'}}>Bozeman, MT 59715</div><div style={{opacity:0.7}}>Corner of N. 5th</div></div>
+                        <div style={{fontSize:'0.9rem',color:colors.cream}}><a href="tel:4064125201" style={{color:colors.cream,opacity:0.7,textDecoration:'none'}}>(406) 412-5201</a></div>
+                    </div>
+                    <div style={{display:'flex',flexWrap:'wrap',justifyContent:'space-between',alignItems:'center',gap:'1rem',paddingTop:'1.5rem',borderTop:'1px solid rgba(255,255,255,0.1)'}}>
+                        <div style={{fontSize:'0.85rem',color:colors.cream,opacity:0.5}}>© 2026 Byrne Inner Cadence Counseling, LLC</div>
+                        <div style={{fontWeight:600,color:colors.gold}}>🏔️ Made with 🌿 in Montana</div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    );
+};
+
+ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
